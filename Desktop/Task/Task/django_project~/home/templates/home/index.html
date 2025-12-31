@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home Page - Student Information</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1e3a5f 0%, #0d1b2a 100%);
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #fff;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card-header {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            padding: 30px;
+            text-align: center;
+        }
+
+        .card-header img {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #fff;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .card-header h2 {
+            color: #fff;
+            margin-top: 15px;
+            font-size: 1.5rem;
+        }
+
+        .card-body {
+            padding: 30px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            color: #6b7280;
+            font-weight: 500;
+        }
+
+        .value {
+            color: #1f2937;
+            font-weight: 600;
+        }
+
+        .salary {
+            color: #059669;
+            font-size: 1.2rem;
+        }
+
+        .no-data {
+            text-align: center;
+            color: #fff;
+            font-size: 1.2rem;
+            padding: 60px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>📚 Student Information System</h1>
+
+        {% if students %}
+        <div class="cards">
+            {% for student in students %}
+            <div class="card">
+                <div class="card-header">
+                    {% if student.photo %}
+                    <img src="{{ student.photo.url }}" alt="{{ student.full_name }}">
+                    {% else %}
+                    <img src="https://via.placeholder.com/120" alt="No Photo">
+                    {% endif %}
+                    <h2>{{ student.full_name }}</h2>
+                </div>
+                <div class="card-body">
+                    <div class="info-row">
+                        <span class="label">University ID</span>
+                        <span class="value">{{ student.university_id }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Age</span>
+                        <span class="value">{{ student.age }} years</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Date of Birth</span>
+                        <span class="value">{{ student.date_of_birth }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Address</span>
+                        <span class="value">{{ student.address }}</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="label">Salary</span>
+                        <span class="value salary">${{ student.salary }}</span>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <p class="no-data">No student data available. Please add data via
+            Admin Panel.</p>
+        {% endif %}
+    </div>
+</body>
+
+</html>
